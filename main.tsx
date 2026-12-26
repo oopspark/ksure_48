@@ -26,17 +26,18 @@ useEffect(()=>{
 function download(){
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));link.download='draft.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
+const registered=Array.from({length:30},(_,i)=>data[String(i)]?.name?.trim()).filter(Boolean).length
 const ids=album
  ? Object.keys(data).filter(x=>x.startsWith('p')).sort((a,b)=>Number(b.slice(1))-Number(a.slice(1)))
  : Array.from({length:30},(_,i)=>String(i))
-   .filter(x=>[data[x]?.name||'동기 '+String(+x+1).padStart(2,'0'),data[x]?.bio].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+   .filter(x=>[data[x]?.name||'미등록',data[x]?.bio].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
    .sort((a,b)=>{
      const left=data[a]?.name?.trim()||'', right=data[b]?.name?.trim()||''
      return Number(!left)-Number(!right) || korean.compare(left,right) || Number(a)-Number(b)
    })
 return <main>
 <header><img src="./logo.png" alt="K-SURE 한국무역보험공사"/></header>
-<nav>{['홈','동기 소개','사진첩'].map((title,i)=><button key={i} aria-pressed={view===i} className={view===i?'on':''} onClick={()=>tab(i)}>{title}{i===1&&<em>30</em>}</button>)}
+<nav>{['홈','동기 소개','사진첩'].map((title,i)=><button key={i} aria-pressed={view===i} className={view===i?'on':''} onClick={()=>tab(i)}>{title}{i===1&&<em>{registered}/30</em>}</button>)}
 {people&&<label><Search size={19}/><input placeholder="이름 또는 소개 검색" value={q} onChange={e=>query(e.target.value)}/></label>}</nav>
 {error&&<p role="alert">자료를 불러오지 못했습니다. 새로고침해 주세요.</p>}
 {home&&<section className="home">
@@ -44,7 +45,7 @@ return <main>
 <div className="cover"><Camera size={46} strokeWidth={1.4}/><h1>한국무역보험공사 48기</h1><p>단체 사진 준비 중</p></div>}
 </section>}
 {people&&<ul>{ids.map(id=>{
-const person=data[id],active=expanded===id,name=person?.name||'동기 '+String(+id+1).padStart(2,'0')
+const person=data[id],active=expanded===id,name=person?.name||'미등록'
 return <li key={id}><button className="person" aria-expanded={active} aria-controls={'panel'+id} onClick={()=>expand(active?'':id)}>
 {person?.pic?<img src={person.pic} alt=""/>:<span className="avatar"><UserRound size={23}/></span>}
 <strong>{name}</strong><span className="bio">{person?.bio}</span><span className="toggle">인터뷰<ChevronDown size={18}/></span></button>
