@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320">
+<defs>
+<pattern id="rib" width="6" height="32" patternUnits="userSpaceOnUse"><path stroke="#143057" opacity=".19" stroke-width="2" d="M2 0v32"/></pattern>
+<g id="box"><rect width="72" height="32" rx="2"/><rect width="72" height="32" fill="url(#rib)"/></g>
+<path id="bird" d="M0 0q10 0 14 9Q17 0 30 -3" fill="none" stroke="#153964" stroke-width="3" stroke-linecap="round"/>
+<path id="cloud" fill="white" d="M0 0q2-15 23-14a28 28 0 0 1 54 0q20-3 24 14"/>
+</defs>
+<circle cx="1000" cy="128" r="81" fill="#ffbe50"/>
+<use href="#cloud" x="570" y="115"/><use href="#cloud" x="1050" y="88"/><use href="#cloud" transform="translate(860 75) scale(.6)"/>
+<use href="#bird" x="708" y="60"/><use href="#bird" transform="translate(750 40) scale(.62)"/><use href="#bird" transform="translate(1105 140) scale(.75)"/>
+<path fill="#93cbee" d="M0 249q140-34 255 0t215-12q110-79 230-6l300 10q90-21 200-78v157H0"/>
+<path fill="#469de1" d="M0 254q130-20 310 6t290-15 300-4 300-16v95H0"/>
+<g transform="translate(635 0)">
+<path stroke="#103464" stroke-width="3" d="M93 145V72m-10 31h23m-18-14h12"/><path fill="#fc6040" d="M91 74l-40-6 5 9-5 8 40 3"/>
+<path fill="#153361" d="M22 216v-60h34v60"/><path fill="#ff6340" d="M22 155h34v18H22"/>
+<path fill="white" d="M57 212v-81h-7v-12h96v12h-9v81"/>
+<path fill="#173e70" d="M46 116h103v6H46zM59 127h77v10H59z"/>
+<path stroke="white" stroke-width="4" d="M75 126v13m16-13v13m16-13v13m16-13v13"/>
+<path stroke="#295080" stroke-width="9" stroke-dasharray="10 9" d="M65 153h67m-67 19h67m-67 19h67"/>
+<use href="#box" x="144" y="175" fill="#ffb731"/><use href="#box" x="218" y="175" fill="#2165bd"/><use href="#box" x="292" y="175" fill="#fb6445"/><use href="#box" x="366" y="175" fill="#ffb731"/>
+<use href="#box" x="144" y="141" fill="#fb6445"/><use href="#box" x="218" y="141" fill="#ffb731"/><use href="#box" x="292" y="141" fill="#167b91"/><use href="#box" x="218" y="107" fill="#fc704a"/>
+<path fill="#122f5a" d="M0 205h373l20-18h100l-53 77H32Z"/>
+<path fill="#ff6741" d="M22 246h431l-14 21H34Z"/>
+<text x="55" y="235" fill="white" font-family="Arial" font-size="21" font-weight="bold" letter-spacing="2">K-SURE 48</text>
+<path stroke="white" stroke-width="7" stroke-dasharray="7 10" d="M397 212h46"/>
+</g>
+<path fill="#1762cb" d="M0 268Q100 295 238 274T500 271 730 264 935 267 1200 247V320H0"/>
+<path fill="#10469f" d="M0 303Q137 276 296 300T600 296 895 300 1200 285V320H0"/>
+<path stroke="#fff" stroke-linecap="round" stroke-width="4" d="M80 265h52m204 20h69m145-31h33m15 0h22m-1 44h70m93-20h40m211 4h74m15-14h22"/>
+</svg>

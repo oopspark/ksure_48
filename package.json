@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"esbuild main.tsx --bundle --minify --outfile=app.js --legal-comments=linked"},"dependencies":{"lucide-react":"^1.31.0","react":"^19.2.0","react-dom":"^19.2.0"},"devDependencies":{"esbuild":"^0.28.2"}}
