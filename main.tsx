@@ -1,17 +1,7 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {useState,useEffect,useRef} from 'react'
-import {Ship,Users,Images,Search,Plus,X,Pencil} from 'lucide-react'
-function Avatar({i}:{i:number}){
-const color=['#edab64','#fff','#fc9260','#fff','#a97956','#ffd466'][i%6]
-return <svg viewBox="0 0 100 100" width="94" style={{background:['#ffeac7','#e5dcff','#ffded8','#d9efff','#d7f3e4','#fff2be'][i%6],borderRadius:'50%'}}>
-<g fill={color} stroke="#413132" strokeWidth="2.4" strokeLinejoin="round">
-{[1,-1].map(n=><g key={n} transform={n===1?'':'translate(100) scale(-1 1)'}>{i%6===1?<ellipse cx="37" cy="33" rx="9" ry="23"/>:i%6===2?<path d="M21 54L22 23L47 39Z"/>:i%6===3?<ellipse fill="#694638" cx="25" cy="50" rx="11" ry="21"/>:i%6===5?<path d="M50 37Q28 17 48 25"/>:<circle cx="29" cy="37" r="11"/>}</g>)}
-<rect x="20" y="32" width="60" height="47" rx="23"/>
-<path stroke="#ff998e" strokeWidth="5" strokeLinecap="round" d="M30 61h4m32 0h4"/>
-<path d="M39 53v5m22-5v5" strokeWidth="4" strokeLinecap="round"/>
-{i%6===5?<ellipse cx="50" cy="63" rx="8" ry="4" fill="orange"/>:<path d="M44 63q3 6 6 0q3 6 6 0M48 60h4l-2 3z" fill="#413132"/>}
-{i%4===3&&<path fill="none" d="M48 55a9 9 0 1 1 0-.1h4a9 9 0 1 1 0 .1"/>}</g></svg>}
+import {Search,Plus,X,Pencil} from 'lucide-react'
 export default function Page(){
 const [data,set]=useState<Record<string,{name:string,bio:string,pic:string}>>({}),[album,tab]=useState(false),[q,query]=useState(''),[k,key]=useState(''),[busy,wait]=useState(false),[stamp,time]=useState(0)
 const dialog=useRef<HTMLDialogElement>(null)
@@ -58,12 +48,11 @@ function download(){
 const item=data[k],src=(id:string)=>data[id]?.pic
 const ids=album?Object.keys(data).filter(x=>x.startsWith('p')).sort().reverse():Array.from({length:30},(_,i)=>String(i)).filter(x=>[data[x]?.name||'동기 '+String(+x+1).padStart(2,'0'),data[x]?.bio].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
 return <main>
-<header><Ship size={32} color="#175ede"/> K-SURE <strong>48</strong><small>한국무역보험공사</small></header>
-<section><div><b> K-SURE &nbsp; / &nbsp; 48TH CLASS</b><h1>우리의 48기</h1>한국무역보험공사 48기, 30명의 이야기</div></section>
-<nav><button className={!album?'on':''} onClick={()=>tab(false)}><Users/>동기 소개 <em>30</em></button><button className={album?'on':''} onClick={()=>tab(true)}><Images/>사진첩</button>
-{album?<button className="blue" onClick={()=>open('p'+Date.now())}><Plus/>사진 올리기</button>:<label><Search size={19}/><input placeholder="이름 또는 소개 검색" value={q} onChange={e=>query(e.target.value)}/></label>}</nav>
+<header><img src="./logo.png" alt="K-SURE 한국무역보험공사"/></header>
+<nav><button className={!album?'on':''} onClick={()=>tab(false)}>48기 동기 소개 <em>30</em></button><button className={album?'on':''} onClick={()=>tab(true)}>사진첩</button>
+{album?<button className="primary" onClick={()=>open('p'+Date.now())}><Plus/>사진 올리기</button>:<label><Search size={19}/><input placeholder="이름 또는 소개 검색" value={q} onChange={e=>query(e.target.value)}/></label>}</nav>
 <article className={album?'photos':''}>{ids.map(id=><button className="card" key={id} onClick={()=>open(id)}>
-{data[id]?.pic?<img src={src(id)} alt=""/>:<Avatar i={+id}/>}
+{data[id]?.pic?<img src={src(id)} alt=""/>:null}
 <strong>{data[id]?.name||(album?'함께한 순간':'동기 '+String(+id+1).padStart(2,'0'))}</strong>
 <span>{data[id]?.bio||(!album&&<><Pencil size={14}/> 소개 작성</>)}</span></button>)}</article>
 {!ids.length&&<center>{album?'함께 찍은 첫 사진을 올려 보세요.':'검색 결과가 없습니다.'}</center>}
@@ -75,7 +64,7 @@ return <main>
 {album?'사진 제목':'이름'}<input name="name" required={!album} maxLength={30} defaultValue={item?.name}/>
 {album?'사진 설명':'한 줄 소개'}<input name="bio" maxLength={100} defaultValue={item?.bio}/>
 사진 (최대 15MB)<input type="file" accept="image/jpeg,image/png,image/webp" name="photo" required={album&&!item}/>
-{item&&<button type="button" disabled={busy} onClick={()=>confirm('저장된 내용을 삭제할까요?')&&save()}>{album?'삭제':'초기화'}</button>}<button disabled={busy} className="blue">{busy?'저장 중…':'저장하기'}</button>
+{item&&<button type="button" disabled={busy} onClick={()=>confirm('저장된 내용을 삭제할까요?')&&save()}>{album?'삭제':'초기화'}</button>}<button disabled={busy} className="primary">{busy?'저장 중…':'저장하기'}</button>
 </form></dialog></main>}
 
 createRoot(document.getElementById('app')!).render(<Page/>)
