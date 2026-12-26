@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS members (
  name TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '',
  photo TEXT NOT NULL DEFAULT '', published INTEGER NOT NULL DEFAULT 0 CHECK(published IN (0,1))
 );
+CREATE VIEW IF NOT EXISTS member_directory AS
+ SELECT * FROM members ORDER BY trim(name)='',trim(name),id;
 CREATE TABLE IF NOT EXISTS interviews (
  member_id INTEGER NOT NULL REFERENCES members(id), position INTEGER NOT NULL,
  question TEXT NOT NULL, answer TEXT NOT NULL,

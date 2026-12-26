@@ -2,8 +2,9 @@ import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {useState,useEffect} from 'react'
 import {Search,Camera,ChevronDown,UserRound} from 'lucide-react'
+const korean = new Intl.Collator('ko-KR', {numeric:true})
 export default function Page(){
-const [data,set]=useState<Record<string,{name:string,bio:string,pic:string,qa?:[string,string][]}>>({}),[view,tab]=useState(0),[expanded,expand]=useState(''),[rows,count]=useState(1),[q,query]=useState('')
+const [data,set]=useState<Record<string,{name:string,bio:string,pic:string,qa?:[string,string][]}>>({}),[view,tab]=useState(0),[expanded,expand]=useState(''),[q,query]=useState('')
 const home=view===0,people=view===1,album=view===2
 const [error,fail]=useState(false)
 const [draft,backup]=useState(null)
@@ -25,7 +26,14 @@ useEffect(()=>{
 function download(){
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));link.download='draft.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
-const ids=album?Object.keys(data).filter(x=>x.startsWith('p')).sort((a,b)=>Number(b.slice(1))-Number(a.slice(1))):Array.from({length:30},(_,i)=>String(i)).filter(x=>[data[x]?.name||'동기 '+String(+x+1).padStart(2,'0'),data[x]?.bio].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+const ids=album
+ ? Object.keys(data).filter(x=>x.startsWith('p')).sort((a,b)=>Number(b.slice(1))-Number(a.slice(1)))
+ : Array.from({length:30},(_,i)=>String(i))
+   .filter(x=>[data[x]?.name||'동기 '+String(+x+1).padStart(2,'0'),data[x]?.bio].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+   .sort((a,b)=>{
+     const left=data[a]?.name?.trim()||'', right=data[b]?.name?.trim()||''
+     return Number(!left)-Number(!right) || korean.compare(left,right) || Number(a)-Number(b)
+   })
 return <main>
 <header><img src="./logo.png" alt="K-SURE 한국무역보험공사"/></header>
 <nav>{['홈','동기 소개','사진첩'].map((title,i)=><button key={i} aria-pressed={view===i} className={view===i?'on':''} onClick={()=>tab(i)}>{title}{i===1&&<em>30</em>}</button>)}
